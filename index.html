@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Lab | Practical Catalogue</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #18243a;
+        }
+
+        header {
+            background: #111c30;
+            color: white;
+            padding: 45px 8%;
+        }
+
+        .brand {
+            color: #93c5fd;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        header h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            margin: 22px 0 12px;
+        }
+
+        header p {
+            color: #b9c6d9;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: flex;
+            gap: 35px;
+            margin-top: 30px;
+        }
+
+        .stats strong {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .stats span {
+            color: #b9c6d9;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 25px;
+        }
+
+        .section-heading span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .catalogue {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background: white;
+            border: 1px solid #e1e6ee;
+            border-radius: 12px;
+            padding: 23px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #4f83d1;
+            box-shadow: 0 10px 25px #1e293b12;
+        }
+
+        .number {
+            color: #4f83d1;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .card h3 {
+            margin: 17px 0 9px;
+            font-size: 19px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .view {
+            display: block;
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 22px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #64748b;
+            font-size: 13px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 750px) {
+            .catalogue {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .catalogue {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 35px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">DYP CET • COMPUTER SCIENCE & ENGINEERING</div>
+
+        <h1>JavaScript Laboratory</h1>
+
+        <p>
+            Welcome to my JavaScript practical portfolio.
+            Explore all 12 laboratory assignments below.
+        </p>
+
+        <div class="stats">
+            <div>
+                <strong>12</strong>
+                <span>Total Practicals</span>
+            </div>
+
+            <div>
+                <strong>2026–27</strong>
+                <span>Academic Year</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="section-heading">
+            <h2>Practical Catalogue</h2>
+            <span>12 assignments available</span>
+        </div>
+
+        <div class="catalogue" id="catalogue"></div>
+
+    </main>
+
+    <footer>
+        JavaScript Laboratory • D. Y. Patil College of Engineering & Technology
+    </footer>
+
+    <script>
+        const practicals = [
+            { title: "Practical 01", description: "JavaScript Practical 1" },
+            { title: "Practical 02", description: "JavaScript Practical 2" },
+            { title: "Practical 03", description: "JavaScript Practical 3" },
+            { title: "Practical 04", description: "JavaScript Practical 4" },
+            { title: "Practical 05", description: "JavaScript Practical 5" },
+            { title: "Practical 06", description: "JavaScript Practical 6" },
+            { title: "Practical 07", description: "JavaScript Practical 7" },
+            { title: "Practical 08", description: "JavaScript Practical 8" },
+            { title: "Practical 09", description: "JavaScript Practical 9" },
+            { title: "Practical 10", description: "JavaScript Practical 10" },
+            { title: "Practical 11", description: "JavaScript Practical 11" },
+            { title: "Practical 12", description: "JavaScript Practical 12" }
+        ];
+
+        const catalogue = document.getElementById("catalogue");
+
+        practicals.forEach((practical, index) => {
+
+            const number = String(index + 1).padStart(2, "0");
+
+            const card = document.createElement("a");
+
+            card.className = "card";
+            card.href = `practical-${number}/`;
+
+            card.innerHTML = `
+                <div class="number">PRACTICAL ${number}</div>
+                <h3>${practical.title}</h3>
+                <p>${practical.description}</p>
+                <span class="view">View Practical →</span>
+            `;
+
+            catalogue.appendChild(card);
+
+        });
+    </script>
+
+</body>
+</html>
