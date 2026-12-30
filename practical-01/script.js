@@ -1,0 +1,21 @@
+const stringValue = "Hello, JavaScript!";
+const numberValue = 42;
+const floatValue = 19.99;
+const bigIntValue = 9007199254740991n;
+const booleanValue = true;
+const undefinedValue = undefined;
+const nullValue = null;
+const symbolValue = Symbol("id");
+const objectValue = { name: "Ada", role: "Engineer" };
+const arrayValue = [1, 2, 3];
+
+console.log("string:", stringValue, typeof stringValue);
+console.log("number:", numberValue, typeof numberValue);
+console.log("float:", floatValue, typeof floatValue);
+console.log("bigint:", bigIntValue, typeof bigIntValue);
+console.log("boolean:", booleanValue, typeof booleanValue);
+console.log("undefined:", undefinedValue, typeof undefinedValue);
+console.log("null:", nullValue, typeof nullValue);
+console.log("symbol:", symbolValue, typeof symbolValue);
+console.log("object:", objectValue, typeof objectValue);
+console.log("array:", arrayValue, Array.isArray(arrayValue));
