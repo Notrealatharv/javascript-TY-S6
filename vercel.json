@@ -1,0 +1,13 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/js-lab",
+      "destination": "https://javascript-ty-s6.vercel.app"
+    },
+    {
+      "source": "/js-lab/:path*",
+      "destination": "https://javascript-ty-s6.vercel.app/:path*"
+    }
+  ]
+}
