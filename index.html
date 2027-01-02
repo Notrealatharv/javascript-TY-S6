@@ -161,7 +161,9 @@
 <body>
 
     <header>
-        <div class="brand">DYP CET • COMPUTER SCIENCE & ENGINEERING</div>
+        <div class="brand">
+            DYPCET • COMPUTER SCIENCE & ENGINEERING
+        </div>
 
         <h1>JavaScript Laboratory</h1>
 
@@ -223,7 +225,9 @@
             const card = document.createElement("a");
 
             card.className = "card";
-            card.href = `practical-${number}/`;
+
+            // Updated URL path for JavaScript Lab
+            card.href = `/js-lab/practical-${number}/`;
 
             card.innerHTML = `
                 <div class="number">PRACTICAL ${number}</div>
